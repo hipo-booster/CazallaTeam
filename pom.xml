@@ -1,0 +1,18 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.1.12</version>
+        <relativePath/>
+    </parent>
+    <groupId>workshop</groupId>
+    <artifactId>llm-workshop</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <properties><java.version>17</java.version></properties>
+    <modules>
+        <module>commerce-service</module>
+        <module>recommendation-service</module>
+    </modules>
+</project>

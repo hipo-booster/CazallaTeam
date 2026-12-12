@@ -1,0 +1,35 @@
+CREATE SEQUENCE IF NOT EXISTS category_ids START WITH 100;
+CREATE SEQUENCE IF NOT EXISTS product_ids START WITH 100;
+CREATE SEQUENCE IF NOT EXISTS order_ids START WITH 1;
+
+CREATE TABLE IF NOT EXISTS categories (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description VARCHAR(500) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS products (
+    id BIGINT PRIMARY KEY,
+    category_id BIGINT NOT NULL REFERENCES categories(id),
+    name VARCHAR(100) NOT NULL,
+    description VARCHAR(500) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL CHECK (price > 0),
+    icon VARCHAR(32) NOT NULL,
+    color VARCHAR(7) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS orders (
+    id BIGINT PRIMARY KEY,
+    status VARCHAR(16) NOT NULL,
+    total DECIMAL(19, 2) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL
+);
+CREATE TABLE IF NOT EXISTS order_items (
+    order_id BIGINT NOT NULL REFERENCES orders(id),
+    product_id BIGINT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    unit_price DECIMAL(10, 2) NOT NULL,
+    quantity INT NOT NULL,
+    PRIMARY KEY (order_id, product_id)
+);
+CREATE TABLE IF NOT EXISTS catalog_seed (
+    version INT PRIMARY KEY
+);
